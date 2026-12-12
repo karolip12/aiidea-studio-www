@@ -83,3 +83,6 @@ html{scroll-behavior:smooth}
 @media (max-width:820px){.two{grid-template-columns:1fr !important}.four{grid-template-columns:1fr 1fr !important}.hide-sm{display:none !important}.hero-h{font-size:52px !important}}
 @media (max-width:520px){.four{grid-template-columns:1fr !important}.hero-h{font-size:42px !important}}
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
+.sound-btn .snd-off{display:none}
+.sound-btn.muted .snd-on{display:none}
+.sound-btn.muted .snd-off{display:inline}
