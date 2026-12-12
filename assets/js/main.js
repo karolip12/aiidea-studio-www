@@ -56,7 +56,7 @@
   }
   function startTimer() {
     clearInterval(timer);
-    timer = setInterval(function () { showBen(state.ben % 3 + 1); }, 8000);
+    timer = setInterval(function () { showBen(state.ben % 3 + 1); }, 15000);
   }
   document.querySelectorAll('[data-ben]').forEach(function (t) {
     t.addEventListener('click', function () {
