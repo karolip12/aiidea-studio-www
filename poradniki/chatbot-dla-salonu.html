@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chatbot dla salonu w 7 dni · AIidea Studio</title>
+<meta name="description" content="Jak w tydzień uruchomić chatbota, który odpowiada klientom salonu i umawia wizyty także w nocy. Plan dzień po dniu.">
+<meta property="og:title" content="Chatbot dla salonu w 7 dni">
+<meta property="og:description" content="Jak w tydzień uruchomić chatbota, który odpowiada klientom salonu i umawia wizyty także w nocy. Plan dzień po dniu.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-home="../index.html">
+<div id="app" class="lang-pl" style="font-family: Outfit, Inter, sans-serif; color: #f5f1ea; background: #0b0b0b; min-height: 100vh; overflow-x: hidden">
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,11,11,.82); backdrop-filter: blur(12px); border-bottom: 1px solid #1f1f1f">
+<nav style="margin: 0; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="../index.html" class="blogo" aria-label="AIidea Studio – AI for Business" style="text-decoration: none; color: #f5f1ea">
+<span class="bl-in" aria-hidden="true">
+<span class="bl-row"><span class="bl-a"><span style="--d:.65s">A</span><span style="--d:.2s">I</span></span><span class="bl-b"><span style="--d:.85s">i</span><span style="--d:.7s">d</span><span style="--d:.55s">e</span><span style="--d:.4s">a</span></span></span>
+<span class="bl-sub"><span class="bl-s"><span style="--d:1.05s">S</span><span style="--d:1s">T</span><span style="--d:.95s">U</span><span style="--d:.9s">D</span><span style="--d:.85s">I</span><span style="--d:.8s">O</span></span><span class="bl-t">AI FOR BUSINESS</span></span>
+</span>
+</a>
+<div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 15px">
+<a href="../index.html#poradniki" class="hide-sm" style="color: #cfc8bd; text-decoration: none">← <span class="L pl">Wszystkie poradniki</span><span class="L sv">Alla guider</span><span class="L en">All guides</span></a>
+<div style="display: flex; gap: 6px; align-items: center; padding-left: 14px; border-left: 1px solid #2a2a2a" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" class="ctl on" aria-label="Polski">PL</button><button type="button" data-lang="sv" class="ctl" aria-label="Svenska">SV</button><button type="button" data-lang="en" class="ctl" aria-label="English">EN</button>
+<button type="button" data-act="theme" class="ctl theme-btn" aria-label="Tryb jasny"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg></button></div>
+</div>
+</nav>
+</header>
+<main class="doc">
+<p class="doc-tag"><span class="L pl">CHATBOTY</span><span class="L sv">CHATTBOTTAR</span><span class="L en">CHATBOTS</span> · 5 min</p>
+<h1><span class="L pl">Chatbot dla salonu w 7 dni</span><span class="L sv">Chattbot för salongen på 7 dagar</span><span class="L en">A chatbot for your salon in 7 days</span></h1>
+<p class="doc-lead"><span class="L pl">Jak w tydzień uruchomić asystenta, który odpowiada klientkom i umawia wizyty także w nocy. Plan dzień po dniu.</span><span class="L sv">Så startar du på en vecka en assistent som svarar kunder och bokar tider även på natten. En plan dag för dag.</span><span class="L en">How to launch, in one week, an assistant that answers clients and books appointments even at night. A day-by-day plan.</span></p>
+<p class="doc-by"><img src="../assets/img/karol-avatar.jpg" alt="" width="36" height="36"> AIidea Studio · <span class="L pl">grudzień 2026</span><span class="L sv">december 2026</span><span class="L en">December 2026</span></p>
+<article class="doc-body">
+<div class="L pl"><h2>Dlaczego salon potrzebuje chatbota</h2>
+<p>Większość pytań się powtarza: ceny, wolne terminy, dojazd, przygotowanie do zabiegu. Gdy pracujesz z klientką na fotelu, nie odbierzesz telefonu, a wiadomość wysłana o 22:00 czeka do rana. Część osób w tym czasie umawia się gdzie indziej.</p>
+<p>Chatbot odpowiada od razu, o każdej porze, i od razu proponuje wolny termin.</p>
+<h2>Plan na 7 dni</h2>
+<ol>
+<li><b>Dzień 1: zbieramy pytania.</b> Przeglądamy wiadomości z Instagrama, Messengera i telefonu. Wypisujemy 20–30 najczęstszych pytań.</li>
+<li><b>Dzień 2: baza wiedzy.</b> Cennik, opisy zabiegów, przeciwwskazania, godziny otwarcia, zasady odwoływania wizyt.</li>
+<li><b>Dzień 3: kalendarz.</b> Łączymy chatbota z systemem rezerwacji, żeby pokazywał prawdziwe wolne terminy.</li>
+<li><b>Dzień 4: ton i granice.</b> Ustalamy styl rozmowy, czego bot nie robi (np. nie doradza w sprawach zdrowia) i kiedy przekazuje rozmowę do Ciebie.</li>
+<li><b>Dzień 5: testy.</b> Sprawdzamy bota na prawdziwych pytaniach z Twojego salonu i poprawiamy odpowiedzi.</li>
+<li><b>Dzień 6: start.</b> Uruchamiamy go na stronie, w Messengerze i na Instagramie.</li>
+<li><b>Dzień 7: przegląd.</b> Czytamy pierwsze rozmowy, poprawiamy szczegóły i pokazujemy zespołowi, jak przejąć rozmowę.</li>
+</ol>
+<h2>Na co uważać</h2>
+<ul>
+<li>Klient musi wiedzieć, że rozmawia z AI.</li>
+<li>Bot nie zgaduje. Jeśli nie zna odpowiedzi, przekazuje rozmowę człowiekowi.</li>
+<li>Dane klientów przetwarzamy zgodnie z RODO i zbieramy tylko te, które są potrzebne.</li>
+</ul>
+<h2>Efekt</h2>
+<p>Szybsze odpowiedzi, mniej telefonów w trakcie zabiegów i rezerwacje także po godzinach. Ty zajmujesz się klientkami, a powtarzalne pytania obsługuje asystent.</p></div><div class="L sv"><h2>Varför salongen behöver en chattbot</h2>
+<p>De flesta frågor återkommer: priser, lediga tider, vägbeskrivning, förberedelser inför en behandling. När du arbetar med en kund kan du inte svara i telefon, och ett meddelande som skickas klockan 22 får vänta till morgonen. En del kunder bokar då någon annanstans.</p>
+<p>En chattbot svarar direkt, när som helst, och föreslår en ledig tid.</p>
+<h2>Plan för 7 dagar</h2>
+<ol>
+<li><b>Dag 1: vi samlar frågor.</b> Vi går igenom meddelanden från Instagram, Messenger och telefon och listar de 20–30 vanligaste frågorna.</li>
+<li><b>Dag 2: kunskapsbas.</b> Prislista, behandlingar, kontraindikationer, öppettider och avbokningsregler.</li>
+<li><b>Dag 3: kalender.</b> Vi kopplar chattbotten till bokningssystemet så att den visar verkliga lediga tider.</li>
+<li><b>Dag 4: ton och gränser.</b> Vi bestämmer stil, vad botten inte gör (t.ex. ger inga hälsoråd) och när den lämnar över samtalet till dig.</li>
+<li><b>Dag 5: tester.</b> Vi testar på riktiga frågor från din salong och förbättrar svaren.</li>
+<li><b>Dag 6: start.</b> Vi lanserar på webbplatsen, i Messenger och på Instagram.</li>
+<li><b>Dag 7: genomgång.</b> Vi läser de första samtalen, justerar detaljer och visar teamet hur man tar över ett samtal.</li>
+</ol>
+<h2>Tänk på</h2>
+<ul>
+<li>Kunden ska veta att den pratar med AI.</li>
+<li>Botten gissar inte. Om den inte vet svaret lämnar den över till en människa.</li>
+<li>Kunddata hanteras enligt GDPR och vi samlar bara in det som behövs.</li>
+</ul>
+<h2>Resultat</h2>
+<p>Snabbare svar, färre samtal under behandlingar och bokningar även efter stängning. Du fokuserar på kunderna medan assistenten tar de återkommande frågorna.</p></div><div class="L en"><h2>Why a salon needs a chatbot</h2>
+<p>Most questions repeat themselves: prices, free slots, directions, how to prepare for a treatment. When you are working with a client you cannot pick up the phone, and a message sent at 10 pm waits until morning. Some people book elsewhere in the meantime.</p>
+<p>A chatbot replies instantly, at any hour, and offers a free slot right away.</p>
+<h2>The 7-day plan</h2>
+<ol>
+<li><b>Day 1: collect questions.</b> We go through messages from Instagram, Messenger and the phone and list the 20–30 most common questions.</li>
+<li><b>Day 2: knowledge base.</b> Price list, treatments, contraindications, opening hours and cancellation rules.</li>
+<li><b>Day 3: calendar.</b> We connect the chatbot to your booking system so it shows real free slots.</li>
+<li><b>Day 4: tone and limits.</b> We agree on the style, what the bot does not do (e.g. no health advice) and when it hands the chat over to you.</li>
+<li><b>Day 5: testing.</b> We test it on real questions from your salon and refine the answers.</li>
+<li><b>Day 6: launch.</b> It goes live on your website, in Messenger and on Instagram.</li>
+<li><b>Day 7: review.</b> We read the first conversations, fine-tune details and show your team how to take over a chat.</li>
+</ol>
+<h2>Watch out for</h2>
+<ul>
+<li>Clients must know they are talking to AI.</li>
+<li>The bot does not guess. If it does not know the answer, it hands over to a person.</li>
+<li>Customer data is handled in line with GDPR, and we only collect what is needed.</li>
+</ul>
+<h2>The result</h2>
+<p>Faster replies, fewer calls during treatments and bookings even after hours. You focus on your clients while the assistant handles the repetitive questions.</p></div>
+</article>
+</main>
+<section class="doc-cta">
+<h2><span class="L pl">Chcesz to wdrożyć w swojej firmie?</span><span class="L sv">Vill du införa det här i ditt företag?</span><span class="L en">Want to put this to work in your business?</span></h2>
+<p><span class="L pl">Bezpłatna konsultacja, 30–60 minut, bez zobowiązań. Odpowiadamy w ciągu 24 godzin.</span><span class="L sv">Kostnadsfri konsultation, 30–60 minuter, utan förpliktelser. Vi svarar inom 24 timmar.</span><span class="L en">A free consultation, 30–60 minutes, no obligation. We reply within 24 hours.</span></p>
+<div class="doc-cta-b"><button type="button" class="btn doc-btn" data-eva="lead"><span class="L pl">Umów bezpłatną konsultację</span><span class="L sv">Boka kostnadsfri konsultation</span><span class="L en">Book a free consultation</span></button><a class="btn doc-btn2" href="https://wa.me/46762238721" target="_blank" rel="noopener">WhatsApp</a><a class="btn doc-btn2" href="mailto:karolip12@gmail.com">karolip12@gmail.com</a></div>
+</section>
+<footer class="doc-foot">© 2026 AIidea Studio · Karol Poniewierski · <a href="../index.html"><span class="L pl">Strona główna</span><span class="L sv">Startsida</span><span class="L en">Home</span></a></footer>
+</div>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/sounds.js"></script>
+<script src="../assets/js/eva.js"></script>
+</body>
+</html>

@@ -1,7 +1,14 @@
 (function () {
   // Zawsze startuj od samej góry strony (z widocznym menu)
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  // Wyjątek: link z naszej własnej podstrony (np. poradnika) do konkretnej sekcji.
+  var jumpTo = null;
+  if (location.hash) {
+    var sameSite = false;
+    try { sameSite = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (sameSite && /^#[\w-]+$/.test(location.hash)) jumpTo = location.hash;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
   function toTop() {
     var html = document.documentElement;
     var prev = html.style.scrollBehavior;
@@ -10,13 +17,18 @@
     html.style.scrollBehavior = prev;
   }
   toTop();
-  window.addEventListener('load', toTop);
+  window.addEventListener('load', function () {
+    toTop();
+    var t = jumpTo && document.querySelector(jumpTo);
+    if (t) t.scrollIntoView({ block: 'start' });
+  });
   window.addEventListener('pageshow', function (e) { if (e.persisted) toTop(); });
 
   var app = document.getElementById('app');
   var glow = document.getElementById('glow');
   var about = document.getElementById('about');
   var state = { lang: 'pl', light: false, about: false, ben: 1 };
+  var LANG_KEY = 'aiidea-lang';
   var timer = null;
 
   function renderRoot() {
@@ -27,13 +39,22 @@
   // Język
   document.querySelectorAll('[data-lang]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      state.lang = btn.getAttribute('data-lang');
-      document.querySelectorAll('[data-lang]').forEach(function (b) {
-        b.classList.toggle('on', b === btn);
-      });
-      renderRoot();
+      setLang(btn.getAttribute('data-lang'));
+      try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
     });
   });
+  function setLang(l) {
+    state.lang = l;
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-lang') === l);
+    });
+    renderRoot();
+  }
+  // Zapamiętany język (np. po przejściu na podstronę poradnika)
+  try {
+    var saved = localStorage.getItem(LANG_KEY);
+    if (saved && saved !== state.lang && /^(pl|sv|en)$/.test(saved)) setLang(saved);
+  } catch (e) {}
 
   // Tryb jasny / ciemny
   document.querySelectorAll('[data-act="theme"]').forEach(function (btn) {
@@ -82,7 +103,7 @@
 
   // Pomarańczowa poświata za kursorem
   var raf = 0, mx = -600, my = -600;
-  app.addEventListener('mousemove', function (ev) {
+  if (glow) app.addEventListener('mousemove', function (ev) {
     mx = ev.clientX; my = ev.clientY;
     if (raf) return;
     raf = requestAnimationFrame(function () {

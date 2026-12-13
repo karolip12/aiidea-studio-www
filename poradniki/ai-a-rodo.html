@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI a RODO: co musisz wiedzieć · AIidea Studio</title>
+<meta name="description" content="Pięć zasad, dzięki którym mała firma korzysta z AI i automatyzacji bez ryzyka dla danych klientów. RODO, umowa powierzenia, AI Act.">
+<meta property="og:title" content="AI a RODO: co musisz wiedzieć">
+<meta property="og:description" content="Pięć zasad, dzięki którym mała firma korzysta z AI i automatyzacji bez ryzyka dla danych klientów. RODO, umowa powierzenia, AI Act.">
+<meta property="og:type" content="article">
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body data-home="../index.html">
+<div id="app" class="lang-pl" style="font-family: Outfit, Inter, sans-serif; color: #f5f1ea; background: #0b0b0b; min-height: 100vh; overflow-x: hidden">
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(11,11,11,.82); backdrop-filter: blur(12px); border-bottom: 1px solid #1f1f1f">
+<nav style="margin: 0; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="../index.html" class="blogo" aria-label="AIidea Studio – AI for Business" style="text-decoration: none; color: #f5f1ea">
+<span class="bl-in" aria-hidden="true">
+<span class="bl-row"><span class="bl-a"><span style="--d:.65s">A</span><span style="--d:.2s">I</span></span><span class="bl-b"><span style="--d:.85s">i</span><span style="--d:.7s">d</span><span style="--d:.55s">e</span><span style="--d:.4s">a</span></span></span>
+<span class="bl-sub"><span class="bl-s"><span style="--d:1.05s">S</span><span style="--d:1s">T</span><span style="--d:.95s">U</span><span style="--d:.9s">D</span><span style="--d:.85s">I</span><span style="--d:.8s">O</span></span><span class="bl-t">AI FOR BUSINESS</span></span>
+</span>
+</a>
+<div style="display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: 15px">
+<a href="../index.html#poradniki" class="hide-sm" style="color: #cfc8bd; text-decoration: none">← <span class="L pl">Wszystkie poradniki</span><span class="L sv">Alla guider</span><span class="L en">All guides</span></a>
+<div style="display: flex; gap: 6px; align-items: center; padding-left: 14px; border-left: 1px solid #2a2a2a" role="group" aria-label="Język / Language"><button type="button" data-lang="pl" class="ctl on" aria-label="Polski">PL</button><button type="button" data-lang="sv" class="ctl" aria-label="Svenska">SV</button><button type="button" data-lang="en" class="ctl" aria-label="English">EN</button>
+<button type="button" data-act="theme" class="ctl theme-btn" aria-label="Tryb jasny"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"></path></svg></button></div>
+</div>
+</nav>
+</header>
+<main class="doc">
+<p class="doc-tag"><span class="L pl">BEZPIECZEŃSTWO</span><span class="L sv">SÄKERHET</span><span class="L en">SECURITY</span> · 4 min</p>
+<h1><span class="L pl">AI a RODO: co musisz wiedzieć</span><span class="L sv">AI och GDPR: det här behöver du veta</span><span class="L en">AI and GDPR: what you need to know</span></h1>
+<p class="doc-lead"><span class="L pl">Pięć zasad, dzięki którym korzystasz z AI w firmie bez ryzyka dla danych Twoich klientów.</span><span class="L sv">Fem principer för att använda AI i företaget utan risk för kundernas data.</span><span class="L en">Five principles for using AI in your business without putting customer data at risk.</span></p>
+<p class="doc-by"><img src="../assets/img/karol-avatar.jpg" alt="" width="36" height="36"> AIidea Studio · <span class="L pl">grudzień 2026</span><span class="L sv">december 2026</span><span class="L en">December 2026</span></p>
+<article class="doc-body">
+<div class="L pl"><h2>1. Nie wklejaj danych klientów do darmowych narzędzi</h2>
+<p>Wersje konsumenckie narzędzi AI mogą wykorzystywać rozmowy do ulepszania modeli. Do pracy z danymi klientów używaj wersji biznesowych lub API, w których dostawca zobowiązuje się nie trenować modeli na Twoich danych.</p>
+<h2>2. Podpisz umowę powierzenia (DPA)</h2>
+<p>Jeśli narzędzie przetwarza dane Twoich klientów, jego dostawca jest podmiotem przetwarzającym. Potrzebujesz umowy powierzenia przetwarzania danych. Duzi dostawcy udostępniają gotowe umowy w panelu lub na stronie.</p>
+<h2>3. Sprawdź, gdzie trafiają dane</h2>
+<p>Przekazanie danych poza Europejski Obszar Gospodarczy wymaga podstawy prawnej, np. standardowych klauzul umownych. Gdy to możliwe, wybieraj usługi z serwerami w UE albo rozwiązania na własnym serwerze.</p>
+<h2>4. Zbieraj tylko to, co potrzebne</h2>
+<p>Chatbot do umawiania wizyt potrzebuje imienia i telefonu, a nie numeru PESEL. Ustal też, jak długo przechowujesz rozmowy i kto ma do nich dostęp.</p>
+<h2>5. Informuj klientów</h2>
+<p>Zaktualizuj politykę prywatności i jasno pokaż, że klient rozmawia z AI. Przejrzystości wobec użytkowników chatbotów wymaga także unijny AI Act.</p>
+<h2>Jak robimy to w AIidea Studio</h2>
+<p>Rozwiązania budujemy na Twoich kontach i w biznesowych wersjach narzędzi. Prosimy tylko o dostępy, które są naprawdę potrzebne, a dane Twoich klientów traktujemy zgodnie z RODO.</p>
+<p class="doc-box">Ten artykuł ma charakter informacyjny i nie jest poradą prawną. W razie wątpliwości skonsultuj się z prawnikiem lub inspektorem ochrony danych.</p></div><div class="L sv"><h2>1. Klistra inte in kunddata i gratisverktyg</h2>
+<p>Konsumentversioner av AI-verktyg kan använda konversationer för att förbättra modellerna. Använd företagsversioner eller API:er där leverantören åtar sig att inte träna modeller på dina data.</p>
+<h2>2. Teckna ett biträdesavtal (DPA)</h2>
+<p>Om verktyget behandlar dina kunders data är leverantören personuppgiftsbiträde. Du behöver ett personuppgiftsbiträdesavtal. Stora leverantörer erbjuder färdiga avtal.</p>
+<h2>3. Kontrollera vart data skickas</h2>
+<p>Överföring av data utanför EES kräver en rättslig grund, t.ex. standardavtalsklausuler. Välj när det går tjänster med servrar i EU eller lösningar på egen server.</p>
+<h2>4. Samla bara in det som behövs</h2>
+<p>En chattbot för bokningar behöver namn och telefonnummer, inte personnummer. Bestäm också hur länge konversationer sparas och vem som har åtkomst.</p>
+<h2>5. Informera kunderna</h2>
+<p>Uppdatera integritetspolicyn och visa tydligt att kunden pratar med AI. EU:s AI-förordning kräver också öppenhet mot användare av chattbottar.</p>
+<h2>Så gör vi på AIidea Studio</h2>
+<p>Vi bygger lösningar på dina konton och i verktygens företagsversioner. Vi ber bara om nödvändiga behörigheter och hanterar dina kunders data enligt GDPR.</p>
+<p class="doc-box">Artikeln är endast information och utgör inte juridisk rådgivning. Vid tveksamheter, rådfråga en jurist eller ett dataskyddsombud.</p></div><div class="L en"><h2>1. Do not paste customer data into free tools</h2>
+<p>Consumer versions of AI tools may use conversations to improve their models. For customer data, use business versions or APIs where the provider commits not to train models on your data.</p>
+<h2>2. Sign a data processing agreement (DPA)</h2>
+<p>If a tool processes your customers' data, its provider is a data processor. You need a data processing agreement. Large providers offer ready-made agreements.</p>
+<h2>3. Check where the data goes</h2>
+<p>Transferring data outside the European Economic Area requires a legal basis, such as standard contractual clauses. Where possible, choose services with servers in the EU or self-hosted solutions.</p>
+<h2>4. Collect only what you need</h2>
+<p>A booking chatbot needs a name and phone number, not a national ID number. Also decide how long you keep conversations and who can access them.</p>
+<h2>5. Tell your customers</h2>
+<p>Update your privacy policy and make it clear that customers are talking to AI. The EU AI Act also requires transparency towards chatbot users.</p>
+<h2>How we do it at AIidea Studio</h2>
+<p>We build solutions on your own accounts and in business versions of the tools. We only ask for the access we really need, and we handle your customers' data in line with GDPR.</p>
+<p class="doc-box">This article is for information only and is not legal advice. If in doubt, consult a lawyer or a data protection officer.</p></div>
+</article>
+</main>
+<section class="doc-cta">
+<h2><span class="L pl">Chcesz to wdrożyć w swojej firmie?</span><span class="L sv">Vill du införa det här i ditt företag?</span><span class="L en">Want to put this to work in your business?</span></h2>
+<p><span class="L pl">Bezpłatna konsultacja, 30–60 minut, bez zobowiązań. Odpowiadamy w ciągu 24 godzin.</span><span class="L sv">Kostnadsfri konsultation, 30–60 minuter, utan förpliktelser. Vi svarar inom 24 timmar.</span><span class="L en">A free consultation, 30–60 minutes, no obligation. We reply within 24 hours.</span></p>
+<div class="doc-cta-b"><button type="button" class="btn doc-btn" data-eva="lead"><span class="L pl">Umów bezpłatną konsultację</span><span class="L sv">Boka kostnadsfri konsultation</span><span class="L en">Book a free consultation</span></button><a class="btn doc-btn2" href="https://wa.me/46762238721" target="_blank" rel="noopener">WhatsApp</a><a class="btn doc-btn2" href="mailto:karolip12@gmail.com">karolip12@gmail.com</a></div>
+</section>
+<footer class="doc-foot">© 2026 AIidea Studio · Karol Poniewierski · <a href="../index.html"><span class="L pl">Strona główna</span><span class="L sv">Startsida</span><span class="L en">Home</span></a></footer>
+</div>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/sounds.js"></script>
+<script src="../assets/js/eva.js"></script>
+</body>
+</html>
