@@ -175,9 +175,9 @@
       acts: ['q:services', 'lead']
     },
     tools: {
-      pl: 'Pracujemy na sprawdzonych narzędziach: ChatGPT i Claude (teksty, analizy, asystenci), Make i n8n (automatyzacje), Google Workspace, WhatsApp Business, Telegram oraz Meta (Messenger, Instagram). Dobieramy je do zadania, a nie odwrotnie.',
-      sv: 'Vi arbetar med beprövade verktyg: ChatGPT och Claude (texter, analyser, assistenter), Make och n8n (automatisering), Google Workspace, WhatsApp Business, Telegram och Meta (Messenger, Instagram). Vi väljer verktyg efter uppgiften, inte tvärtom.',
-      en: 'We work with proven tools: ChatGPT and Claude (text, analysis, assistants), Make and n8n (automation), Google Workspace, WhatsApp Business, Telegram and Meta (Messenger, Instagram). We pick tools to fit the task, not the other way round.',
+      pl: 'Pracujemy na sprawdzonych narzędziach: przede wszystkim Claude (asystenci, analizy, budowa automatyzacji), Codex i Antigravity (programowanie z agentami AI), Make i n8n (automatyzacje), Google Workspace, WhatsApp Business, Telegram oraz Meta (Messenger, Instagram). Dobieramy je do zadania, a nie odwrotnie.',
+      sv: 'Vi arbetar med beprövade verktyg: främst Claude (assistenter, analyser, automatiseringar), Codex och Antigravity (utveckling med AI-agenter), Make och n8n (automatisering), Google Workspace, WhatsApp Business, Telegram och Meta (Messenger, Instagram). Vi väljer verktyg efter uppgiften, inte tvärtom.',
+      en: 'We work with proven tools: above all Claude (assistants, analysis, building automations), Codex and Antigravity (development with AI agents), Make and n8n (automation), Google Workspace, WhatsApp Business, Telegram and Meta (Messenger, Instagram). We pick tools to fit the task, not the other way round.',
       acts: ['go:#narzedzia', 'q:services', 'lead']
     },
     calc: {
@@ -247,7 +247,7 @@
     calc: ['kalkulator', 'policz', 'oszczedz', 'ile zaoszczedz', 'calculator', 'calculate', 'savings', 'kalkylator', 'rakna', 'spara', 'besparing'],
     report: ['raport z', 'przykladowy raport', 'audyt', 'po konsultacji', 'co dostane', 'co dostaje', 'sample report', 'audit report', 'what do i get', 'exempelrapport', 'vad far jag'],
     guide: ['poradnik', '=pdf', 'artykul', '=blog', 'e book', 'ebook', 'guide', 'article', 'download', 'pobra', 'guid', 'artikel', 'ladda ner'],
-    tools: ['narzedzi', 'chatgpt', '=gpt', 'openai', 'claude', '=make', '=n8n', 'google workspace', 'telegram', 'tools', 'software', 'verktyg', 'aplikac', 'platform'],
+    tools: ['narzedzi', 'chatgpt', '=gpt', 'openai', 'claude', '=make', '=n8n', 'google workspace', 'telegram', 'codex', 'antigravity', 'tools', 'software', 'verktyg', 'aplikac', 'platform'],
     whoareyou: ['kim jestes', 'jestes bot', 'jestes czlowiek', 'jestes ai', 'czy to bot', '=eva', '=ewa', 'vem ar du', 'ar du en bot', 'ar du en robot', 'who are you', 'are you a bot', 'are you human', 'are you real', 'robot', 'czlowiek', 'human', 'manniska'],
     price: ['cen', 'koszt', 'kosztuj', 'budzet', 'drog', 'tanio', '=zl', '=pln', '=sek', '=kr', 'placi', 'oplat', 'wycen', 'price', 'pricing', 'cost', 'how much', 'budget', 'expensive', 'cheap', 'quote', 'pris', 'kost', 'offert', 'vad kostar', 'avgift', 'dyr', 'billig'],
     time: ['ile trwa', 'ile czasu', 'zajmie', 'jak szybko', 'jak dlugo', 'czas realiz', 'kiedy', 'trwa', 'szybko', 'how long', 'timeline', 'deadline', 'when', 'how fast', 'hur lang tid', 'hur snabbt', 'nar ', '=tid', 'veck', 'dni', 'tygod'],
