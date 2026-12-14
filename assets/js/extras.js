@@ -165,3 +165,17 @@
   restart();
   onScroll();
 })();
+
+/* Linki do zwiniętych paneli (np. #faq) najpierw je rozwijają */
+(function () {
+  function openFold(hash) {
+    var el = hash && /^#[\w-]+$/.test(hash) && document.getElementById(hash.slice(1));
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.aiideaOpenFold = openFold;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openFold(a.getAttribute('href'));
+  }, true);
+  window.addEventListener('hashchange', function () { openFold(location.hash); });
+})();

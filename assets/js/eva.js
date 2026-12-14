@@ -13,7 +13,7 @@
       sub: 'Asystentka AI · AIidea Studio', online: 'online', ph: 'Napisz wiadomość…', send: 'Wyślij',
       open: 'Porozmawiaj z Evą', close: 'Zamknij czat', reset: 'Nowa rozmowa',
       note: 'Eva to asystentka AI. Wycenę i szczegóły zawsze potwierdza nasz zespół.',
-      tease: 'Cześć, jestem Eva! Masz pytanie o AI w Twojej firmie?',
+      tease: 'Masz pytanie?',
       see: 'Zobacz na stronie', lead: 'Umów bezpłatną konsultację', wa: 'Wyślij przez WhatsApp', mail: 'Wyślij e-mailem',
       waShort: 'WhatsApp', mailShort: 'E-mail',
       q: { services: 'Usługi', price: 'Ile to kosztuje?', process: 'Jak wygląda współpraca?', automation: 'Automatyzacje', www: 'Strony WWW', chatbot: 'Chatboty', video: 'AI video', implementation: 'Wdrożenia AI', experience: 'Doświadczenie' }
@@ -22,7 +22,7 @@
       sub: 'AI-assistent · AIidea Studio', online: 'online', ph: 'Skriv ett meddelande…', send: 'Skicka',
       open: 'Prata med Eva', close: 'Stäng chatten', reset: 'Ny konversation',
       note: 'Eva är en AI-assistent. Offert och detaljer bekräftas alltid av vårt team.',
-      tease: 'Hej, jag heter Eva! Har du en fråga om AI i ditt företag?',
+      tease: 'Har du en fråga?',
       see: 'Visa på sidan', lead: 'Boka kostnadsfri konsultation', wa: 'Skicka via WhatsApp', mail: 'Skicka via e-post',
       waShort: 'WhatsApp', mailShort: 'E-post',
       q: { services: 'Tjänster', price: 'Vad kostar det?', process: 'Hur går samarbetet till?', automation: 'Automatisering', www: 'Webbdesign', chatbot: 'Chattbottar', video: 'AI-video', implementation: 'AI-implementering', experience: 'Erfarenhet' }
@@ -31,7 +31,7 @@
       sub: 'AI assistant · AIidea Studio', online: 'online', ph: 'Type a message…', send: 'Send',
       open: 'Chat with Eva', close: 'Close chat', reset: 'New conversation',
       note: 'Eva is an AI assistant. Quotes and details are always confirmed by our team.',
-      tease: 'Hi, I am Eva! Got a question about AI for your business?',
+      tease: 'Any questions?',
       see: 'See on the page', lead: 'Book a free consultation', wa: 'Send via WhatsApp', mail: 'Send by e-mail',
       waShort: 'WhatsApp', mailShort: 'E-mail',
       q: { services: 'Services', price: 'How much does it cost?', process: 'How does it work?', automation: 'Automation', www: 'Websites', chatbot: 'Chatbots', video: 'AI video', implementation: 'AI implementation', experience: 'Experience' }
@@ -82,7 +82,7 @@
       pl: 'Z pomocą AI tworzymy krótkie filmy, rolki, reklamy, animacje logo i grafiki do postów, w spójnym stylu Twojej marki. Bez kosztownej sesji zdjęciowej, z lektorem i napisami.',
       sv: 'Med hjälp av AI skapar vi korta filmer, reels, annonser, logoanimationer och grafik för inlägg, i ditt varumärkes stil. Utan dyr fotografering, med speakerröst och undertexter.',
       en: 'With AI we create short videos, reels, ads, logo animations and post graphics in your brand style. No costly photo shoot, with voice-over and subtitles.',
-      acts: ['go:#uslugi:t4', 'q:price', 'lead']
+      acts: ['go:#uslugi', 'q:price', 'lead']
     },
     implementation: {
       pl: 'Wdrożenie AI zaczynamy od rozmowy: sprawdzamy, które zadania zabierają Ci najwięcej czasu i gdzie AI da największy efekt. Potem wdrażamy, szkolimy zespół i zostajemy ze wsparciem. Startujemy od jednego procesu, żeby szybko było widać wyniki.',
@@ -187,10 +187,10 @@
       acts: ['go:#kalkulator', 'lead']
     },
     guide: {
-      pl: 'Mamy darmowy poradnik PDF „10 procesów w małej firmie, które warto zautomatyzować” oraz krótkie artykuły, m.in. „Chatbot dla salonu w 7 dni” i „AI a RODO: co musisz wiedzieć”.',
-      sv: 'Vi har en gratis PDF-guide, ”10 processer i småföretag som är värda att automatisera”, och korta artiklar, bland annat ”Chattbot för salongen på 7 dagar” och ”AI och GDPR: det här behöver du veta”.',
-      en: 'We have a free PDF guide, “10 small-business processes worth automating”, plus short articles such as “A chatbot for your salon in 7 days” and “AI and GDPR: what you need to know”.',
-      acts: ['go:#poradniki', 'lead']
+      pl: 'Mamy darmowy poradnik PDF „10 procesów w małej firmie, które warto zautomatyzować”. Pobierzesz go w stopce strony, w kolumnie „Materiały”.',
+      sv: 'Vi har en gratis PDF-guide, ”10 processer i småföretag som är värda att automatisera”. Du laddar ner den längst ner på sidan, under ”Material”.',
+      en: 'We have a free PDF guide, “10 small-business processes worth automating”. You can download it in the page footer, under “Resources”.',
+      acts: ['lead']
     },
     report: {
       pl: 'Po bezpłatnej konsultacji dostajesz raport z audytu: mapę zadań z czasem, trzy rekomendacje z priorytetami, szacunek odzyskanych godzin oraz plan wdrożenia ze stałą wyceną. Przykładowy raport możesz obejrzeć na stronie.',
@@ -500,6 +500,7 @@
       var target = document.querySelector(parts[0]);
       var home = document.body.getAttribute('data-home');
       if (!target && home) { location.href = home + parts[0]; return; }
+      if (target && target.tagName === 'DETAILS') target.open = true;
       if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       if (window.matchMedia('(max-width: 520px)').matches) setOpen(false);
     }

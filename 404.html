@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+  // Strona 404 może być pokazana pod dowolnym adresem, więc ustawiamy bazę na katalog główny strony.
+  (function () {
+    var p = location.pathname.indexOf('/aiidea-studio-www/') === 0 ? '/aiidea-studio-www/' : '/';
+    document.write('<base href="' + p + '">');
+  })();
+</script>
+<title>Nie znaleziono strony · AIidea Studio</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0b">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+  .nf{min-height:100vh;display:grid;place-items:center;padding:40px 24px;box-sizing:border-box;font-family:Outfit,sans-serif;color:#f5f1ea;background:radial-gradient(circle at 70% 20%,rgba(255,106,0,.16),transparent 55%),#0b0b0b}
+  .nf-box{max-width:560px;text-align:center}
+  .nf-logo{width:72px;height:72px;border-radius:18px}
+  .nf .nf-code{margin:22px 0 0;font-size:120px;line-height:1;font-weight:800;letter-spacing:-4px;color:#f5f1ea}
+  .nf-code b{color:#ff6a00}
+  .nf h1{margin:10px 0 0;font-size:30px;font-weight:800}
+  .nf p{margin:14px 0 0;font-size:18px;line-height:1.6;color:#cfc8bd}
+  .nf-b{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .nf-b a{font-weight:700;font-size:16px;text-decoration:none;padding:14px 22px;border-radius:999px}
+  .nf-b a.p{background:#ff6a00;color:#0b0b0b}
+  .nf-b a.s{border:1px solid #333;color:#f5f1ea}
+  .nf-b a:hover{filter:brightness(1.1)}
+  @media (max-width:520px){.nf .nf-code{font-size:88px}}
+</style>
+</head>
+<body>
+<div id="app" class="lang-pl">
+<main class="nf">
+<div class="nf-box">
+<a href="./"><img class="nf-logo" src="assets/img/favicon.svg" alt="AIidea Studio"></a>
+<p class="nf-code">4<b>0</b>4</p>
+<h1><span class="L pl">Tej strony tu nie ma</span><span class="L sv">Sidan finns inte här</span><span class="L en">This page isn’t here</span></h1>
+<p><span class="L pl">Link mógł się zmienić albo zawiera literówkę. Wróć na stronę główną albo zajrzyj do poradników.</span><span class="L sv">Länken kan ha ändrats eller innehålla ett stavfel. Gå tillbaka till startsidan eller titta på våra guider.</span><span class="L en">The link may have changed or contain a typo. Head back to the home page or browse our guides.</span></p>
+<div class="nf-b">
+<a class="p" href="./"><span class="L pl">Strona główna</span><span class="L sv">Startsida</span><span class="L en">Home page</span></a>
+<a class="s" href="./#poradniki"><span class="L pl">Poradniki</span><span class="L sv">Guider</span><span class="L en">Guides</span></a>
+</div>
+</div>
+</main>
+</div>
+<script>
+  (function () {
+    var l = 'pl';
+    try { l = localStorage.getItem('aiidea-lang') || ''; } catch (e) {}
+    if (!/^(pl|sv|en)$/.test(l)) {
+      var n = (navigator.language || 'pl').slice(0, 2);
+      l = n === 'sv' ? 'sv' : n === 'pl' ? 'pl' : 'en';
+    }
+    document.getElementById('app').className = 'lang-' + l;
+    document.documentElement.lang = l;
+  })();
+</script>
+</body>
+</html>
