@@ -45,7 +45,7 @@ wr('assets/hud/style.css', recolor(rd('assets/css/style.css')).replace(/\.\.\/im
 for (const c of ['cursor.svg', 'cursor-hand.svg']) wr('assets/hud/' + c, recolor(rd('assets/img/' + c)));
 
 // Skrypty
-const JS = ['widgets.js', 'main.js', 'sounds.js', 'eva.js', 'extras.js', 'intro.js'];
+const JS = ['widgets.js', 'main.js', 'sounds.js', 'eva.js', 'dock.js', 'extras.js', 'intro.js'];
 for (const f of JS) {
   let s = recolor(rd('assets/js/' + f));
   if (f === 'intro.js') {

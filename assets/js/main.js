@@ -19,6 +19,8 @@
   toTop();
   window.addEventListener('load', function () {
     toTop();
+    // kalkulator i raport są w oknach otwieranych przyciskami nad czatem
+    if (jumpTo && window.aiDock && window.aiDock.open(jumpTo)) return;
     var t = jumpTo && document.querySelector(jumpTo);
     if (t && t.tagName === 'DETAILS') t.open = true;
     if (t) t.scrollIntoView({ block: 'start' });
