@@ -108,5 +108,5 @@ for (const must of ['assets/hud/hud-theme.css', 'assets/hud/hud-fx.js', 'class="
 }
 wr('index.html', html);
 // stary adres hud.html przekierowuje na stronę główną (linki, które już poszły w świat, dalej działają)
-wr('hud.html', '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>AIidea Studio</title><meta name="robots" content="noindex"><link rel="canonical" href="https://karolip12.github.io/aiidea-studio-www/"><meta http-equiv="refresh" content="0; url=./"><script>location.replace("./" + location.search + location.hash)</script></head><body><a href="./">AIidea Studio</a></body></html>\n');
+wr('hud.html', '<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>AIidea Studio</title><meta name="robots" content="noindex"><link rel="canonical" href="https://aiideastudio.com/"><meta http-equiv="refresh" content="0; url=./"><script>location.replace("./" + location.search + location.hash)</script></head><body><a href="./">AIidea Studio</a></body></html>\n');
 console.log('OK: index.html (HUD) + hud.html (przekierowanie) + assets/hud/ wygenerowane');

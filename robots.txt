@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://karolip12.github.io/aiidea-studio-www/sitemap.xml
+Sitemap: https://aiideastudio.com/sitemap.xml
