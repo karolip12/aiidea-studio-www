@@ -84,6 +84,12 @@
     requestAnimationFrame(loop);
   })(0);
 
+  /* ---------- Chmurki: dymne smugi światła dryfujące po skosie (sam CSS, animowany tylko transform) ---------- */
+  var clouds = el('div', 'hud-clouds'); clouds.setAttribute('aria-hidden', 'true');
+  for (var ci = 1; ci <= 6; ci++) el('i', 'hc hc' + ci, clouds);
+  for (var ri = 1; ri <= 3; ri++) el('b', 'hc-ray hr' + ri, clouds);
+  body.insertBefore(clouds, cv.nextSibling);
+
   el('div', 'hud-scan', body).setAttribute('aria-hidden', 'true');
   el('div', 'hud-vig', body).setAttribute('aria-hidden', 'true');
 
@@ -120,7 +126,7 @@
       // pisanie rusza, gdy strona jest już widoczna (po starcie z czerni)
       var waitStart = function () {
         if (html.classList.contains('hud-boot')) return setTimeout(waitStart, 200);
-        typeTimer = setTimeout(typeCmd, html.classList.contains('hud-waking') ? 1600 : 900);
+        typeTimer = setTimeout(typeCmd, html.classList.contains('hud-waking') ? 700 : 600);
       };
       waitStart();
     }
@@ -216,23 +222,12 @@
   });
 
   /* ---------- Odczyty w rogach + wskaźnik przewinięcia ---------- */
-  var tl = el('div', 'hud-corner hud-c-tl', body), tr = el('div', 'hud-corner hud-c-tr', body);
-  tl.setAttribute('aria-hidden', 'true'); tr.setAttribute('aria-hidden', 'true');
+  var tl = el('div', 'hud-corner hud-c-tl', body);
+  tl.setAttribute('aria-hidden', 'true');
   var gauge = el('div', 'hud-gauge', body), gi = el('i', '', gauge); gauge.setAttribute('aria-hidden', 'true');
-  var bars = '<div class="hud-bars">'; for (var bi = 0; bi < 14; bi++) bars += '<i></i>'; bars += '</div>';
-  tr.innerHTML = '<div>SYS <b class="ok">● ONLINE</b></div><div id="hud-clock">--:--:--</div><div id="hud-sec">SECTOR // TOP</div><div id="hud-load">CPU 00% · NET 0.0 GB/s</div>' + bars;
   tl.innerHTML = '<div>AIIDEA OS <b>v4.2</b></div><div id="hud-xy">X 0000 · Y 0000</div><div id="hud-scroll">DEPTH 000%</div>';
-  var clock = doc.getElementById('hud-clock'), secEl = doc.getElementById('hud-sec'), load = doc.getElementById('hud-load');
-  var xy = doc.getElementById('hud-xy'), scr = doc.getElementById('hud-scroll'), barEls = tr.querySelectorAll('.hud-bars i');
+  var xy = doc.getElementById('hud-xy'), scr = doc.getElementById('hud-scroll');
   function pad(n, l) { return String(Math.round(n)).padStart(l, '0'); }
-  setInterval(function () {
-    var d = new Date();
-    clock.textContent = pad(d.getHours(), 2) + ':' + pad(d.getMinutes(), 2) + ':' + pad(d.getSeconds(), 2) + '.' + pad(d.getMilliseconds() / 10, 2);
-  }, 100);
-  setInterval(function () {
-    load.textContent = 'CPU ' + pad(rnd(18, 64), 2) + '% · NET ' + rnd(.4, 9.8).toFixed(1) + ' GB/s';
-    [].forEach.call(barEls, function (b) { b.style.transform = 'scaleY(' + (rnd(3, 18) / 18).toFixed(3) + ')'; });
-  }, 450);
   // odczyty przewijania: najwyżej raz na klatkę, pasek przez transform (bez przeliczania układu)
   gi.style.height = '100%'; gi.style.transformOrigin = 'top'; gi.style.willChange = 'transform';
   var scrollQueued = false, lastSec = '', lastDepth = '', lastGi = '';
@@ -252,9 +247,6 @@
     var y = scrollY, p = maxScroll > 0 ? Math.min(1, y / maxScroll) : 0;
     var g = 'scaleY(' + p.toFixed(4) + ')'; if (g !== lastGi) { gi.style.transform = g; lastGi = g; }
     var dt = 'DEPTH ' + pad(p * 100, 3) + '%'; if (dt !== lastDepth) { scr.textContent = dt; lastDepth = dt; }
-    var cur = 'top', lim = y + innerHeight * .4;
-    for (var i = 0; i < secPos.length; i++) { var s = secPos[i]; if (s.top < lim && s.bottom > y && s.id) cur = s.id; }
-    if (cur !== lastSec) { lastSec = cur; secEl.textContent = 'SECTOR // ' + cur.replace(/-/g, '_').toUpperCase(); }
   }
   addEventListener('scroll', function () { if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); } }, { passive: true }); onScroll();
   var lastXY = '';
@@ -282,131 +274,28 @@
     var tx = boot.querySelector('.bt-tx'), word = 'loading', i = 0, dots = 0;
     function type() {
       if (!boot.isConnected) return;
-      if (i < word.length) { tx.textContent = word.slice(0, ++i); return setTimeout(type, 70); }
+      if (i < word.length) { tx.textContent = word.slice(0, ++i); return setTimeout(type, 45); }
       var iv = setInterval(function () {
         if (!boot.isConnected) return clearInterval(iv);
         dots = (dots + 1) % 4; tx.textContent = word + '...'.slice(0, dots);
-      }, 320);
+      }, 220);
     }
-    setTimeout(type, 600);
+    setTimeout(type, 150);
   })();
 
-  // Dźwięki startu (Web Audio, bez plików). Szanują wyciszenie z przycisku głośnika (aiidea-sound=off).
-  // Przeglądarka może wstrzymać dźwięk do pierwszego kliknięcia/klawisza – wtedy gra od tej chwili.
-  var sfx = (function () {
-    var AC = window.AudioContext || window.webkitAudioContext, ctx = null, out = null;
-    try { if (localStorage.getItem('aiidea-sound') === 'off') AC = null; } catch (e) {}
-    if (!AC) return { logo: function () {}, flash: function () {} };
-    // gra od razu, gdy kontekst działa; jeśli jest wstrzymany – po udanym wznowieniu (np. kliknięcie budzące stronę)
-    function play(fn) {
-      if (!ctx) { ctx = new AC(); out = ctx.createGain(); out.gain.value = 0.55; out.connect(ctx.destination); }
-      if (ctx.state === 'running') return fn();
-      var p = ctx.resume();
-      if (p && p.then) p.then(function () { if (ctx.state === 'running') fn(); }, function () {});
-    }
-    function osc(type, f0, f1, t, dur, vol, dest) {
-      var o = ctx.createOscillator(), g = ctx.createGain();
-      o.type = type; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
-      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.08, dur / 3));
-      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g).connect(out); if (dest) g.connect(dest); o.start(t); o.stop(t + dur + 0.05);
-    }
-    // echo (opóźnienie ze sprzężeniem) – daje długi, metaliczny ogon rozbłysku
-    var echo = null;
-    function getEcho() {
-      if (echo) return echo;
-      var d = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter();
-      d.delayTime.value = 0.16; fb.gain.value = 0.42; lp.type = 'lowpass'; lp.frequency.value = 2600;
-      d.connect(lp).connect(fb).connect(d); lp.connect(out);
-      return (echo = d);
-    }
-    function noise(t, dur, vol, fFrom, fTo, dest) {
-      var n = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * dur), ctx.sampleRate), d = n.getChannelData(0);
-      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      var s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-      s.buffer = n; bp.type = 'bandpass'; bp.Q.value = 1.2;
-      bp.frequency.setValueAtTime(fFrom, t); bp.frequency.exponentialRampToValueAtTime(fTo, t + dur);
-      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      s.connect(bp).connect(g).connect(out); if (dest) g.connect(dest); s.start(t);
-    }
-    return {
-      // logo się włącza jak składająca się maszyna: serwa, trzaski zębatek, metaliczne uderzenia i ciężkie „zatrzaśnięcie”
-      logo: function () { play(function () {
-        if (woke) return; // dźwięk odblokowany dopiero kliknięciem budzącym stronę – wtedy gra tylko błysk
-        var t = ctx.currentTime + 0.03, e = getEcho(), i;
-        // krótki mechaniczny trzask (szum przez wąski filtr rezonansowy)
-        function click(at, fr, vol) {
-          var n = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.04), ctx.sampleRate), d = n.getChannelData(0);
-          for (var k = 0; k < d.length; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / d.length, 3);
-          var src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain();
-          src.buffer = n; bp.type = 'bandpass'; bp.frequency.value = fr; bp.Q.value = 9; g.gain.value = vol;
-          src.connect(bp).connect(g).connect(out); g.connect(e); src.start(at);
-        }
-        // metaliczne uderzenie: kilka nieharmonicznych tonów, które szybko gasną
-        function clank(at, base, vol) {
-          [1, 2.76, 5.4, 8.93].forEach(function (m, j) { osc('sine', base * m, base * m * 0.985, at, 0.5 - j * 0.09, vol / (j + 1), e); });
-          click(at, base * 6, vol * 3);
-        }
-        // serwo: piłowy ton przesuwany w górę/dół przez filtr dolnoprzepustowy
-        function servo(at, f0, f1, dur, vol) {
-          var o = ctx.createOscillator(), lp = ctx.createBiquadFilter(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain();
-          o.type = 'sawtooth'; o.frequency.setValueAtTime(f0, at); o.frequency.exponentialRampToValueAtTime(f1, at + dur);
-          lfo.frequency.value = 28; lg.gain.value = f0 * 0.04; lfo.connect(lg).connect(o.frequency);
-          lp.type = 'lowpass'; lp.frequency.value = 1800; lp.Q.value = 6;
-          g.gain.setValueAtTime(0.0001, at); g.gain.exponentialRampToValueAtTime(vol, at + 0.04);
-          g.gain.setValueAtTime(vol, at + dur - 0.06); g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-          o.connect(lp).connect(g).connect(out); o.start(at); o.stop(at + dur + 0.05); lfo.start(at); lfo.stop(at + dur + 0.05);
-        }
-        // 1. rozruch: niski pomruk i pierwsze serwo
-        osc('sawtooth', 45, 70, t, 1.9, 0.09);
-        servo(t + 0.05, 140, 520, 0.38, 0.06);
-        // 2. seria trzasków zębatek (przyspieszająca)
-        for (i = 0; i < 14; i++) click(t + 0.15 + i * (0.045 - i * 0.0018), 1800 + Math.random() * 2600, 0.35);
-        // 3. elementy wskakują na miejsce
-        clank(t + 0.5, 210, 0.08);
-        servo(t + 0.55, 620, 260, 0.26, 0.05);
-        clank(t + 0.78, 160, 0.09);
-        for (i = 0; i < 8; i++) click(t + 0.85 + i * 0.03, 3000 + Math.random() * 2000, 0.28);
-        servo(t + 1.0, 180, 900, 0.32, 0.055);
-        clank(t + 1.12, 260, 0.07);
-        // 4. ciężkie zatrzaśnięcie i syk zwalnianego ciśnienia
-        clank(t + 1.38, 120, 0.12);
-        osc('sine', 110, 36, t + 1.38, 0.6, 0.5);
-        noise(t + 1.42, 0.6, 0.06, 5000, 1500);
-      }); },
-      // rozbłysk: narastające ładowanie (jak napęd repulsora), potem wyładowanie z głębokim uderzeniem i długim metalicznym ogonem
-      flash: function () { play(function () {
-        var t = ctx.currentTime + 0.01, B = t + 0.42, e = getEcho();
-        // ładowanie: rosnący skowyt + szum
-        osc('sawtooth', 160, 2600, t, 0.46, 0.035);
-        osc('sine', 320, 3400, t, 0.46, 0.05);
-        noise(t, 0.45, 0.05, 800, 7000);
-        // wyładowanie
-        noise(B, 1.6, 0.3, 7000, 180, e);
-        osc('sawtooth', 2200, 90, B, 0.7, 0.07, e);
-        osc('sine', 95, 26, B, 2.2, 0.6);
-        osc('triangle', 190, 48, B, 1.2, 0.18);
-        // metaliczny pogłos
-        osc('sine', 1046, 1040, B + 0.02, 1.8, 0.04, e);
-        osc('sine', 1568, 1560, B + 0.04, 1.5, 0.025, e);
-        osc('sine', 2093, 2080, B + 0.06, 1.2, 0.015, e);
-      }); }
-    };
-  })();
-  sfx.logo();
 
   // 1. logo wyłania się z ciemności i delikatnie pulsuje, obok mruga kropka
   core.animate([{ opacity: 0, filter: 'blur(6px)', transform: 'scale(.9)' }, { opacity: 1, filter: 'blur(0)', transform: 'scale(1)' }],
-    { duration: 1100, easing: EASE, fill: 'backwards' });
+    { duration: 500, easing: EASE, fill: 'backwards' });
 
   var timers = [], woke = false;
   function at(ms, fn) { timers.push(setTimeout(fn, ms)); }
   // 2. logo i kropka gasną
   function fadeOut() {
     dot.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(2.4)', opacity: 1, offset: .35 }, { transform: 'scale(0)', opacity: 0 }],
-      { duration: 650, easing: 'ease-in', fill: 'forwards' });
+      { duration: 350, easing: 'ease-in', fill: 'forwards' });
     core.animate([{ opacity: 1, filter: 'blur(0)' }, { opacity: 0, filter: 'blur(4px)', transform: 'scale(.92)' }],
-      { duration: 800, delay: 150, easing: 'ease-in', fill: 'forwards' });
+      { duration: 400, delay: 50, easing: 'ease-in', fill: 'forwards' });
   }
   // 3. linia zasilania i przebudzenie strony z głębi
   function wake() {
@@ -414,31 +303,44 @@
     timers.forEach(clearTimeout);
     removeEventListener('keydown', wake); boot.removeEventListener('click', wake);
     var app = doc.getElementById('app');
-    sfx.flash();
     var line = el('div', 'bt-power', boot);
     line.animate([{ transform: 'scaleX(0)', opacity: 1 }, { transform: 'scaleX(1)', opacity: 1, offset: .35 }, { transform: 'scaleX(1) scaleY(70)', opacity: 0 }],
-      { duration: 1300, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
+      { duration: 650, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards' });
     // duży rozbłysk: kula światła rozchodzi się z linii na cały ekran, z pierścieniem fali uderzeniowej
     var flare = el('div', 'bt-flare', boot), ring = el('div', 'bt-ring', boot);
     flare.animate([{ transform: 'scale(.05)', opacity: 0 }, { transform: 'scale(.6)', opacity: 1, offset: .22 }, { transform: 'scale(2.6)', opacity: 0 }],
-      { duration: 1700, delay: 380, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
+      { duration: 850, delay: 180, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'both' });
     ring.animate([{ transform: 'scale(.05)', opacity: 0 }, { transform: 'scale(.3)', opacity: 1, offset: .15 }, { transform: 'scale(3.2)', opacity: 0 }],
-      { duration: 1500, delay: 420, easing: 'cubic-bezier(.1,.6,.3,1)', fill: 'both' });
-    boot.animate([{ opacity: 1 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: 2600, delay: 350, easing: 'ease-in-out', fill: 'forwards' })
+      { duration: 750, delay: 200, easing: 'cubic-bezier(.1,.6,.3,1)', fill: 'both' });
+    boot.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 450, delay: 60, easing: 'ease-out', fill: 'forwards' })
       .onfinish = function () { boot.remove(); };
     html.classList.remove('hud-boot');
     html.classList.add('hud-waking');
-    if (app) app.animate([
-      { opacity: 0, transform: 'perspective(1400px) translateZ(-900px) rotateX(8deg)', filter: 'brightness(0) blur(12px)' },
-      { opacity: .6, filter: 'brightness(.5) blur(4px)', offset: .45 },
-      { opacity: 1, transform: 'perspective(1400px) translateZ(0) rotateX(0)', filter: 'brightness(1) blur(0)' }
-    ], { duration: 3000, delay: 250, easing: EASE, fill: 'backwards' });
-    cv.animate([{ opacity: 0 }, { opacity: .25, offset: .3 }, { opacity: .05, offset: .4 }, { opacity: .9 }], { duration: 2600, delay: 500, fill: 'backwards' });
-    setTimeout(startIntro, 450);
-    setTimeout(function () { html.classList.remove('hud-waking'); }, 4600);
+    // logo w tle pojawia się pierwsze, a cała strona wylatuje z głębi z jego środka
+    if (heroBg) heroBg.animate([
+      { opacity: 0, transform: 'translate(-50%,-50%) scale(.55)', filter: 'brightness(2.4) blur(6px)' },
+      { opacity: 1, transform: 'translate(-50%,-50%) scale(1)', filter: 'brightness(1) blur(0)' }
+    ], { duration: 700, delay: 0, easing: EASE, fill: 'backwards' });
+    if (app) {
+      var lr = heroBg ? heroBg.getBoundingClientRect() : { left: 0, top: 0, width: W, height: H };
+      var ar = app.getBoundingClientRect();
+      app.style.transformOrigin = (lr.left + lr.width / 2 - ar.left).toFixed(1) + 'px ' + (lr.top + lr.height / 2 - ar.top).toFixed(1) + 'px';
+      app.animate([
+        { opacity: 0, transform: 'scale(.04)', filter: 'brightness(2) blur(10px)' },
+        { opacity: 1, offset: .3 },
+        { opacity: 1, transform: 'scale(1)', filter: 'brightness(1) blur(0)' }
+      ], { duration: 1100, delay: 200, easing: 'cubic-bezier(.35,.5,.15,1)', fill: 'backwards' })
+        .onfinish = function () { app.style.transformOrigin = ''; };
+    }
+    // przyciski nad czatem (Raport, Kalkulator) wjeżdżają, gdy strona już się rozwinęła
+    var dk = doc.getElementById('dock');
+    if (dk) dk.animate([{ opacity: 0, transform: 'translateX(40px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 1100, easing: EASE, fill: 'backwards' });
+    cv.animate([{ opacity: 0 }, { opacity: .25, offset: .3 }, { opacity: .05, offset: .4 }, { opacity: .9 }], { duration: 900, delay: 150, fill: 'backwards' });
+    setTimeout(startIntro, 150);
+    setTimeout(function () { html.classList.remove('hud-waking'); }, 2000);
   }
-  at(2900, fadeOut);
-  at(3700, wake);
+  at(550, fadeOut);
+  at(800, wake);
   boot.addEventListener('click', wake);
   addEventListener('keydown', wake);
 })();
@@ -448,6 +350,6 @@
 (function () {
   var sec = document.getElementById('za-sterami');
   if (!sec) return;
-  var ph = sec.querySelector('.float'), txt = ph && ph.nextElementSibling;
+  var ph = sec.querySelector('.zs-photo'), txt = ph && ph.nextElementSibling;
   if (ph) ph.classList.add('zs-id');
 })();

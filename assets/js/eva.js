@@ -178,7 +178,7 @@
       pl: 'Pracujemy na sprawdzonych narzędziach: przede wszystkim Claude (asystenci, analizy, budowa automatyzacji), Codex i Antigravity (programowanie z agentami AI), Make i n8n (automatyzacje), Google Workspace, WhatsApp Business, Telegram oraz Meta (Messenger, Instagram). Dobieramy je do zadania, a nie odwrotnie.',
       sv: 'Vi arbetar med beprövade verktyg: främst Claude (assistenter, analyser, automatiseringar), Codex och Antigravity (utveckling med AI-agenter), Make och n8n (automatisering), Google Workspace, WhatsApp Business, Telegram och Meta (Messenger, Instagram). Vi väljer verktyg efter uppgiften, inte tvärtom.',
       en: 'We work with proven tools: above all Claude (assistants, analysis, building automations), Codex and Antigravity (development with AI agents), Make and n8n (automation), Google Workspace, WhatsApp Business, Telegram and Meta (Messenger, Instagram). We pick tools to fit the task, not the other way round.',
-      acts: ['go:#narzedzia', 'q:services', 'lead']
+      acts: ['q:services', 'lead']
     },
     calc: {
       pl: 'Na stronie jest kalkulator oszczędności: ustawiasz, ile godzin tygodniowo zabierają Ci maile, faktury, umawianie wizyt i przepisywanie danych, a on pokazuje szacunek odzyskanego czasu i pieniędzy.',
@@ -497,6 +497,8 @@
     } else if (a.indexOf('go:') === 0) {
       var parts = a.slice(3).split(':');
       if (parts[1]) { var r = document.getElementById(parts[1]); if (r) r.checked = true; }
+      // moduły w oknach (narzędzia, kalkulator, raport) otwierają się zamiast przewijania
+      if (window.aiDock && window.aiDock.open(parts[0])) { setOpen(false); return; }
       var target = document.querySelector(parts[0]);
       var home = document.body.getAttribute('data-home');
       if (!target && home) { location.href = home + parts[0]; return; }

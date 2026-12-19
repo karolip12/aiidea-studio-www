@@ -74,6 +74,10 @@ for (const f of JS) {
     const orbitSel = "var orbit = $('.orbit-wrap', top);";
     if (!s.includes(orbitSel)) throw new Error('intro.js: nie znaleziono wyboru .orbit-wrap');
     s = s.replace(orbitSel, "var orbit = $('.orbit-wrap');");
+    // strona wylatuje ze środka logo w tle, więc logo składa się od razu (a nie po tekstach)
+    const play = 'else fabAt = playLogo(t + 150);';
+    if (!s.includes(play)) throw new Error('intro.js: nie znaleziono startu logo');
+    s = s.replace(play, 'else fabAt = Math.max(t + 300, playLogo(0));');
   }
   wr('assets/hud/' + f, s);
 }

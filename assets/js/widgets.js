@@ -160,3 +160,67 @@
     cout.classList.remove('tw-upd'); void cout.offsetWidth; cout.classList.add('tw-upd');
   });
 })();
+
+/* „Jak pracujemy”: karty przesuwają się z lewej do prawej i płynnie się zmieniają */
+(function () {
+  var pc = document.getElementById('pc');
+  if (!pc) return;
+  var slots = [].slice.call(pc.querySelectorAll('.pc-slot')), tabs = [].slice.call(pc.querySelectorAll('.pc-tab'));
+  var N = slots.length, cur = 0, T = 5000, timer = 0, visible = false, hold = false;
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pc.style.setProperty('--pc-t', T / 1000 + 's');
+  var POS = ['is-cur', 'is-next', 'is-prev', 'is-out-r'];
+  function render(dir) {
+    slots.forEach(function (s, i) {
+      var rel = (i - cur + N) % N; // 0 = bieżąca, 1 = następna (czeka po lewej), N-1 = poprzednia (po prawej)
+      var want = rel === 0 ? 'is-cur' : rel === 1 ? 'is-next' : rel === N - 1 ? 'is-prev' : (dir < 0 ? '' : 'is-out-r');
+      var was = POS.filter(function (c) { return s.classList.contains(c); })[0] || '';
+      // karta, która ma wrócić z drugiej strony, przeskakuje tam bez animacji (niewidoczna)
+      if ((want === 'is-next' && was !== 'is-cur' && was !== '' ) || (want === 'is-prev' && was !== 'is-cur' && was !== 'is-out-r')) {
+        s.classList.add('no-tr'); POS.forEach(function (c) { s.classList.remove(c); });
+        if (want === 'is-prev') s.classList.add('is-out-r');
+        void s.offsetWidth; s.classList.remove('no-tr');
+      }
+      POS.forEach(function (c) { s.classList.toggle(c, c === want); });
+      s.setAttribute('aria-hidden', rel === 0 ? 'false' : 'true');
+      [].forEach.call(s.querySelectorAll('a,button'), function (b) { b.tabIndex = rel === 0 ? 0 : -1; });
+    });
+    tabs.forEach(function (t, i) { t.classList.toggle('on', i === cur); t.setAttribute('aria-pressed', String(i === cur)); });
+    restart();
+  }
+  function go(i, dir) { cur = (i + N) % N; render(dir); }
+  function restart() {
+    clearTimeout(timer);
+    // pasek postępu na aktywnej zakładce zaczyna od nowa
+    pc.classList.remove('pc-play'); void pc.offsetWidth;
+    if (REDUCED || !visible) return;
+    pc.classList.add('pc-play');
+    if (!hold) timer = setTimeout(function () { go(cur + 1, 1); }, T);
+  }
+  function setHold(v) { hold = v; pc.classList.toggle('pc-hold', v); if (v) clearTimeout(timer); else restart(); }
+  pc.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-pc]');
+    if (a) return go(cur + +a.getAttribute('data-pc'), +a.getAttribute('data-pc'));
+    var t = e.target.closest('.pc-tab');
+    if (t) { var i = tabs.indexOf(t); return go(i, i < cur ? -1 : 1); }
+    var s = e.target.closest('.pc-slot');
+    if (s && !s.classList.contains('is-cur')) go(slots.indexOf(s), s.classList.contains('is-prev') ? -1 : 1);
+  });
+  pc.addEventListener('mouseenter', function () { setHold(true); });
+  pc.addEventListener('mouseleave', function () { setHold(false); });
+  pc.addEventListener('focusin', function () { setHold(true); });
+  pc.addEventListener('focusout', function (e) { if (!pc.contains(e.relatedTarget)) setHold(false); });
+  // przesunięcie palcem
+  var sx = null, sy = 0;
+  pc.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  pc.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx > 0 ? 1 : -1), dx > 0 ? 1 : -1); // w prawo = następna karta (wjeżdża z lewej)
+  }, { passive: true });
+  // autoodtwarzanie tylko, gdy karuzela jest na ekranie
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: .3 }).observe(pc);
+  else visible = true;
+  document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else restart(); });
+  render(1);
+})();

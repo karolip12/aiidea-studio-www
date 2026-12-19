@@ -110,7 +110,7 @@
           playLogo(0);
         };
         addEventListener('scroll', waitLogo, { passive: true });
-      } else fabAt = playLogo(t + 150);
+      } else fabAt = Math.max(t + 300, playLogo(0));
     }
     // na koniec pojawia się przycisk Evy
     var fab = $('.eva-fab');
