@@ -122,7 +122,8 @@
   var benG = null, benLast = [];
   // animacje sterowane przewijaniem (CSS animation-timeline): karty przesuwa karta graficzna, idealnie razem z przewijaniem;
   // w przeglądarkach bez tej funkcji karty ustawia benScroll() jak dotąd
-  var BEN_SDA = !!(window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0px 100px'));
+  // wyłączone: zakres liczony w % wysokości strony rozjeżdżał się po zmianie jej długości (karty stały, zakładka nie pasowała do karty)
+  var BEN_SDA = false;
   function benSdaVars() {
     if (!BEN_SDA || !benG) return;
     // zakres w % długości przewijania strony (piksele byłyby przeskalowane przez zoom ramki)

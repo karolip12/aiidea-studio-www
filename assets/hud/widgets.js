@@ -161,7 +161,7 @@
   });
 })();
 
-/* „Jak pracujemy”: karty przesuwają się z lewej do prawej i płynnie się zmieniają */
+/* „Jak pracujemy”: karty przesuwają się z prawej do lewej i płynnie się zmieniają */
 (function () {
   var pc = document.getElementById('pc');
   if (!pc) return;
@@ -172,7 +172,7 @@
   var POS = ['is-cur', 'is-next', 'is-prev', 'is-out-r'];
   function render(dir) {
     slots.forEach(function (s, i) {
-      var rel = (i - cur + N) % N; // 0 = bieżąca, 1 = następna (czeka po lewej), N-1 = poprzednia (po prawej)
+      var rel = (i - cur + N) % N; // 0 = bieżąca, 1 = następna (czeka po prawej), N-1 = poprzednia (po lewej)
       var want = rel === 0 ? 'is-cur' : rel === 1 ? 'is-next' : rel === N - 1 ? 'is-prev' : (dir < 0 ? '' : 'is-out-r');
       var was = POS.filter(function (c) { return s.classList.contains(c); })[0] || '';
       // karta, która ma wrócić z drugiej strony, przeskakuje tam bez animacji (niewidoczna)
@@ -216,11 +216,134 @@
   pc.addEventListener('touchend', function (e) {
     if (sx === null) return;
     var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx > 0 ? 1 : -1), dx > 0 ? 1 : -1); // w prawo = następna karta (wjeżdża z lewej)
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); // w lewo = następna karta (wjeżdża z prawej)
   }, { passive: true });
   // autoodtwarzanie tylko, gdy karuzela jest na ekranie
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: .3 }).observe(pc);
   else visible = true;
   document.addEventListener('visibilitychange', function () { if (document.hidden) clearTimeout(timer); else restart(); });
   render(1);
+})();
+
+/* Rozwijane szklane panele z nawigacji: „Jak pracujemy” i „Zasady współpracy” */
+(function () {
+  var trigs = [].slice.call(document.querySelectorAll('[data-dd]'));
+  if (!trigs.length) return;
+  var cur = null; // { trig, dd }
+  var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function place(o) {
+    var r = o.trig.getBoundingClientRect(), w = o.dd.offsetWidth, vw = document.documentElement.clientWidth;
+    var left = Math.max(12, Math.min(vw - w - 12, r.left + r.width / 2 - w / 2));
+    o.dd.style.left = left + 'px';
+    o.dd.style.top = (r.bottom + 12) + 'px';
+    o.dd.style.setProperty('--ax', (r.left + r.width / 2 - left) + 'px');
+  }
+  function close() {
+    if (!cur) return;
+    var o = cur; cur = null;
+    o.trig.setAttribute('aria-expanded', 'false');
+    o.dd.classList.remove('is-open');
+    setTimeout(function () { if (!cur || cur.dd !== o.dd) o.dd.hidden = true; }, 300);
+  }
+  function openDd(o) {
+    close(); cur = o;
+    o.trig.setAttribute('aria-expanded', 'true');
+    o.dd.hidden = false; place(o);
+    requestAnimationFrame(function () { o.dd.classList.add('is-open'); });
+  }
+  function scrollTo(t) {
+    var hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hdr-h')) || 78;
+    window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - hh - 24, behavior: REDUCED ? 'auto' : 'smooth' });
+  }
+  trigs.forEach(function (trig) {
+    var dd = document.getElementById(trig.getAttribute('data-dd'));
+    if (!dd) return;
+    var o = { trig: trig, dd: dd };
+    trig.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (cur && cur.dd === dd) return close();
+      openDd(o);
+      if (e.detail === 0) { var f = dd.querySelector('a'); if (f) f.focus(); }
+    });
+    dd.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (!a) return;
+      e.preventDefault();
+      var t = document.querySelector(a.getAttribute('href'));
+      close();
+      if (!t) return;
+      scrollTo(t);
+      var tab = a.getAttribute('data-pc-tab');
+      if (tab !== null) { var tb = document.querySelectorAll('#pc .pc-tab')[+tab]; if (tb) tb.click(); }
+      if (t.classList.contains('principle')) {
+        setTimeout(function () { t.classList.remove('zs-flash'); void t.offsetWidth; t.classList.add('zs-flash'); }, REDUCED ? 0 : 600);
+      }
+      if (history.replaceState) history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (cur && !cur.dd.contains(e.target) && !cur.trig.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (cur && e.key === 'Escape') { var t = cur.trig; close(); t.focus(); }
+  });
+  window.addEventListener('resize', function () { if (cur) place(cur); });
+  window.addEventListener('scroll', function () { if (cur) place(cur); }, { passive: true });
+})();
+
+/* Menu mobilne (≤820px): przycisk „Menu” w nagłówku otwiera panel z linkami;
+   przełączniki języka/dźwięku/motywu przenosimy do panelu, żeby nagłówek był niski.
+   Przy okazji zapisujemy prawdziwą wysokość nagłówka w --hdr-h (używa jej przewijanie do sekcji). */
+(function () {
+  var hdr = document.getElementById('site-hdr');
+  var links = hdr && hdr.querySelector('.nav-links');
+  if (!links) return;
+  var root = document.documentElement;
+  function setH() { root.style.setProperty('--hdr-h', hdr.offsetHeight + 'px'); }
+  setH();
+  if ('ResizeObserver' in window) new ResizeObserver(setH).observe(hdr); else addEventListener('resize', setH);
+
+  var home = document.body.getAttribute('data-home') || '';
+  function L(pl, sv, en) { return '<span class="L pl">' + pl + '</span><span class="L sv">' + sv + '</span><span class="L en">' + en + '</span>'; }
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'mnav-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mnav');
+  btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="mb-1" d="M4 7h16"/><path class="mb-2" d="M4 12h16"/><path class="mb-3" d="M4 17h16"/></svg>' + L('Menu', 'Meny', 'Menu');
+  var pf = links.querySelector('.nav-pf');
+  links.insertBefore(btn, pf ? pf.nextSibling : links.firstChild);
+
+  var panel = document.createElement('nav');
+  panel.id = 'mnav'; panel.className = 'mnav'; panel.setAttribute('aria-label', 'Menu');
+  var items = [];
+  links.querySelectorAll('a.nav-b').forEach(function (a) { items.push([a.getAttribute('href'), a.innerHTML]); });
+  items.push(['portfolio.html', L('Portfolio', 'Portfolio', 'Portfolio')]);
+  items.push(['kalkulator.html', L('Kalkulator oszczędności', 'Besparingskalkylator', 'Savings calculator')]);
+  items.push(['raport.html', L('Raport z audytu', 'Granskningsrapport', 'Audit report')]);
+  items.push([home + '#kontakt', L('Kontakt', 'Kontakt', 'Contact')]);
+  var here = location.pathname.split('/').pop() || 'index.html';
+  panel.innerHTML = items.map(function (it) {
+    var cur = it[0] === here ? ' aria-current="page"' : '';
+    return '<a href="' + it[0] + '"' + cur + '>' + it[1] + '</a>';
+  }).join('') + '<div class="mnav-ctl"></div>';
+  // wewnątrz #app – tam są klasy języka i motywu
+  (hdr.parentNode || document.body).appendChild(panel);
+  var ctl = links.querySelector('.nav-ctl'), ctlSlot = panel.querySelector('.mnav-ctl');
+
+  function setOpen(on) {
+    panel.classList.toggle('open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    root.classList.toggle('mnav-on', on);
+  }
+  btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(!panel.classList.contains('open')); });
+  panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+  document.addEventListener('click', function (e) { if (panel.classList.contains('open') && !panel.contains(e.target) && !hdr.contains(e.target)) setOpen(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && panel.classList.contains('open')) { setOpen(false); btn.focus(); } });
+
+  var mq = window.matchMedia('(max-width: 820px)');
+  function place() {
+    if (mq.matches) { if (ctl && ctl.parentNode !== ctlSlot) ctlSlot.appendChild(ctl); }
+    else { if (ctl && ctl.parentNode !== links) links.appendChild(ctl); setOpen(false); }
+    setH();
+  }
+  place();
+  if (mq.addEventListener) mq.addEventListener('change', place); else mq.addListener(place);
 })();

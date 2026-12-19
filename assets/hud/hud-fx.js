@@ -42,7 +42,9 @@
     parts = []; for (var i = 0; i < n; i++) parts.push({ x: rnd(0, W), y: rnd(0, H), v: rnd(.2, .9), r: rnd(.6, 1.8), a: rnd(.2, .8) });
     streams = []; for (var j = 0; j < Math.round(W / 280); j++) streams.push({ x: rnd(0, W), y: rnd(-H, 0), v: rnd(3, 8), len: rnd(60, 200) });
   }
-  size(); addEventListener('resize', size);
+  size();
+  // na telefonie pasek adresu zmienia wysokość okna przy przewijaniu – wtedy nie losujemy tła od nowa
+  addEventListener('resize', function () { if (innerWidth !== W || Math.abs(innerHeight - H) > 160) size(); });
   var scrollY0 = 0, mouseX = .5, mouseY = .5, lastScroll = 0;
   addEventListener('scroll', function () { scrollY0 = scrollY; lastScroll = performance.now(); }, { passive: true });
   function drawBg(t) {

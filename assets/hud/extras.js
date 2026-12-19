@@ -78,6 +78,8 @@
   // Miejsce w układzie strony (od sekcji „Za sterami”): okienko przykleja się w lewej kolumnie i niczego nie zasłania
   var slot = document.getElementById('rv-slot');
   var zone = document.getElementById('rv-zone');
+  // opinie pokazujemy tylko tam, gdzie strona ma na nie miejsce (podstrona Portfolio) – bez pływającego okienka
+  if (!slot) return;
   root.innerHTML =
     '<button type="button" class="rv-pill">' + G + stars(avg) + '<b class="rv-avg-n"></b></button>' +
     '<div class="rv-card">' +

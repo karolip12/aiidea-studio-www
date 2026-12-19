@@ -46,7 +46,7 @@
       pl: 'Cześć! Jestem Eva, asystentka AI w AIidea Studio. Pomogę Ci dobrać rozwiązanie dla firmy, opowiem o cenach i współpracy albo umówię bezpłatną konsultację. O co chcesz zapytać?',
       sv: 'Hej! Jag heter Eva och är AI-assistent på AIidea Studio. Jag hjälper dig att hitta rätt lösning för ditt företag, berättar om priser och samarbete eller bokar en kostnadsfri konsultation. Vad vill du fråga om?',
       en: 'Hi! I am Eva, the AI assistant at AIidea Studio. I can help you find the right solution for your business, explain pricing and how we work, or book a free consultation. What would you like to ask?',
-      acts: MAIN
+      acts: [] // samo powitanie, bez przycisków
     },
     hello: {
       pl: 'Cześć! W czym mogę pomóc?',
@@ -118,13 +118,13 @@
       pl: 'AIidea Studio założył Karol Poniewierski. Prowadzi też własną firmę budowlaną, w której działają już wdrożenia AI i automatyzacje. Każdy projekt nadzoruje osobiście, więc masz jedną stałą osobę kontaktową.',
       sv: 'AIidea Studio grundades av Karol Poniewierski. Han driver även ett eget byggföretag där AI-lösningar och automatiseringar redan används. Han leder varje projekt personligen, så du har en fast kontaktperson.',
       en: 'AIidea Studio was founded by Karol Poniewierski. He also runs his own construction company, where AI solutions and automations are already in use. He oversees every project personally, so you have one dedicated contact person.',
-      acts: ['go:#za-sterami', 'q:experience', 'lead']
+      acts: ['go:o-nas.html', 'q:experience', 'lead']
     },
     experience: {
       pl: 'Nasze rozwiązania działają w praktyce, m.in. w firmie budowlanej założyciela: automatyczne przypomnienia o fakturach, bot z materiałami szkoleniowymi i inne automatyzacje. Przykłady projektów znajdziesz w portfolio.',
       sv: 'Våra lösningar används i praktiken, bland annat i grundarens byggföretag: automatiska fakturapåminnelser, en bot med utbildningsmaterial och andra automatiseringar. Exempel på projekt finns i portfolion.',
       en: 'Our solutions work in practice, including in the founder’s construction company: automatic invoice reminders, a bot with training materials and other automations. You will find project examples in the portfolio.',
-      acts: ['go:#portfolio', 'lead']
+      acts: ['go:portfolio.html', 'lead']
     },
     contact: {
       pl: 'Najprościej umówić bezpłatną konsultację (30–60 minut, bez zobowiązań). Możesz też napisać bezpośrednio:\n• e-mail: ' + MAIL + '\n• telefon i WhatsApp: +46 76 223 87 21\nOdpowiadamy w ciągu 24 godzin.',
@@ -323,7 +323,8 @@
     return m ? m[1] : 'pl';
   }
   var log = [];
-  try { log = JSON.parse(sessionStorage.getItem(LOG_KEY) || '[]'); } catch (e) { log = []; }
+  // każde wejście na stronę = świeża rozmowa (samo powitanie), bez wczytywania starej
+  try { sessionStorage.removeItem(LOG_KEY); } catch (e) {}
   var flow = null; // { step: 'name'|'need'|'contact', name, need, lang }
   function save() { try { sessionStorage.setItem(LOG_KEY, JSON.stringify(log.slice(-60))); } catch (e) {} }
 
@@ -343,10 +344,11 @@
   root.innerHTML =
     '<div class="eva-tease" hidden><button type="button" class="eva-tease-x" aria-label="×">×</button><p></p></div>' +
     '<section class="eva-panel" role="dialog" aria-modal="false" hidden>' +
-      '<header class="eva-head"><span class="eva-av" aria-hidden="true">E</span>' +
+      '<header class="eva-head"><span class="eva-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 1c.7 5.3 2.9 7.6 8.5 8.5-5.6.9-7.8 3.2-8.5 8.5-.7-5.3-2.9-7.6-8.5-8.5C9.1 8.6 11.3 6.3 12 1z" fill="currentColor"></path></svg></span>' +
         '<span class="eva-who"><b>Eva</b><small><i class="eva-dot"></i><span class="eva-sub"></span></small></span>' +
         '<button type="button" class="eva-ico eva-reset">' + ICON_RESET + '</button>' +
         '<button type="button" class="eva-ico eva-x">' + ICON_X + '</button></header>' +
+      '<div class="eva-stage" aria-hidden="true"><span class="eva-big"><span class="eo-orb eo-o1"><i></i></span><span class="eo-orb eo-o2"><i></i></span><span class="eo-core"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 1c.7 5.3 2.9 7.6 8.5 8.5-5.6.9-7.8 3.2-8.5 8.5-.7-5.3-2.9-7.6-8.5-8.5C9.1 8.6 11.3 6.3 12 1z" fill="#fff"></path><path d="M19 15.5c.3 2 1 2.8 3 3.1-2 .3-2.7 1.1-3 3.1-.3-2-1-2.8-3-3.1 2-.3 2.7-1.1 3-3.1z" fill="#fff" opacity=".85"></path></svg></span></span><span class="eva-wave">' + new Array(29).join('<i></i>') + '</span></div>' +
       '<div class="eva-log" aria-live="polite"></div>' +
       '<form class="eva-form" autocomplete="off"><input class="eva-in" type="text" maxlength="400"><button type="submit" class="eva-send">' + ICON_SEND + '</button></form>' +
       '<p class="eva-note"></p>' +
@@ -433,9 +435,17 @@
     n.innerHTML = '<div class="eva-msg eva-typing"><i></i><i></i><i></i></div>';
     logEl.appendChild(n);
     logEl.scrollTop = logEl.scrollHeight;
+    talk(true);
     var delay = Math.min(1400, 450 + text.length * 4);
     var msg = { r: 'b', t: text, a: acts || [], l: l };
-    typing = { n: n, m: msg, t: setTimeout(function () { typing = null; n.remove(); push(msg); }, delay) };
+    typing = { n: n, m: msg, t: setTimeout(function () { typing = null; n.remove(); push(msg); talk(false); }, delay) };
+  }
+  // fala w nagłówku „mówi”, gdy Eva odpowiada
+  var talkT = 0;
+  function talk(on) {
+    clearTimeout(talkT);
+    if (on) root.classList.add('eva-talk');
+    else talkT = setTimeout(function () { root.classList.remove('eva-talk'); }, 900);
   }
 
   function answer(intent, l) {
@@ -496,6 +506,7 @@
       startLead(l);
     } else if (a.indexOf('go:') === 0) {
       var parts = a.slice(3).split(':');
+      if (parts[0].charAt(0) !== '#') { location.href = parts[0]; return; }
       if (parts[1]) { var r = document.getElementById(parts[1]); if (r) r.checked = true; }
       // moduły w oknach (narzędzia, kalkulator, raport) otwierają się zamiast przewijania
       if (window.aiDock && window.aiDock.open(parts[0])) { setOpen(false); return; }
