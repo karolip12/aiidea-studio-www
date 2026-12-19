@@ -30,12 +30,12 @@
   var app = document.getElementById('app');
   var glow = document.getElementById('glow');
   var about = document.getElementById('about');
-  var state = { lang: 'pl', light: false, about: false, ben: 1 };
+  var state = { lang: 'pl', about: false, ben: 1 };
   var LANG_KEY = 'aiidea-lang';
   var timer = null;
 
   function renderRoot() {
-    app.className = 'lang-' + state.lang + (state.light ? ' light' : '');
+    app.className = 'lang-' + state.lang;
     document.documentElement.lang = state.lang;
   }
 
@@ -59,14 +59,6 @@
     if (saved && saved !== state.lang && /^(pl|sv|en)$/.test(saved)) setLang(saved);
   } catch (e) {}
 
-  // Tryb jasny / ciemny
-  document.querySelectorAll('[data-act="theme"]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      state.light = !state.light;
-      btn.setAttribute('aria-label', state.light ? 'Tryb ciemny' : 'Tryb jasny');
-      renderRoot();
-    });
-  });
 
   // Sekcja "Za sterami"
   document.querySelectorAll('[data-act="about"]').forEach(function (btn) {

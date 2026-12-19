@@ -136,7 +136,6 @@
     var ex = root.querySelector('.rv-ex');
     ex.hidden = !data.example;
     ex.textContent = t.ex;
-    root.classList.toggle('rv-light', !slot && /\blight\b/.test(app ? app.className : ''));
   }
   function setMin(on) {
     if (slot) on = false;

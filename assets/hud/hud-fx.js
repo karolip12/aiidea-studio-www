@@ -4,7 +4,6 @@
 (function () {
   var doc = document, html = doc.documentElement, body = doc.body;
   // jasny motyw: klasa na <body> zamiast reguły :has() (ta kazała przeglądarce sprawdzać całą stronę przy każdej zmianie tekstu)
-  (function () { var a = doc.getElementById('app'); if (!a || !window.MutationObserver) return; var f = function () { body.classList.toggle('hud-light', a.classList.contains('light')); }; f(); new MutationObserver(f).observe(a, { attributes: true, attributeFilter: ['class'] }); })();
   var me = doc.currentScript;
   var REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;

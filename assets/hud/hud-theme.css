@@ -30,7 +30,6 @@ body.hud #app{background:transparent !important;position:relative;z-index:1}
 @keyframes hcDrift{0%{transform:rotate(var(--r)) translateX(-14vw)}50%{transform:rotate(var(--r)) translateX(14vw)}100%{transform:rotate(var(--r)) translateX(-14vw)}}
 @keyframes hcPulse{0%,100%{opacity:.55}50%{opacity:1}}
 @keyframes hcRay{0%{opacity:0;transform:rotate(var(--r)) translateX(-8vw)}50%{opacity:1}100%{opacity:0;transform:rotate(var(--r)) translateX(8vw)}}
-body.hud.hud-light .hud-clouds{display:none}
 @media (prefers-reduced-motion:reduce){.hud-clouds .hc,.hud-clouds .hc-ray{animation:none;opacity:.7;transform:rotate(var(--r))}}
 
 /* Typografia: tytuły z holograficzną poświatą */
@@ -161,7 +160,6 @@ html.hud-waking header{animation:hudFlickerOn .5s steps(1) .5s both}
 .hud .eva-tease{bottom:110px;border-color:#ff6a00 !important;color:#fff;box-shadow:0 0 22px rgba(255,106,0,.55) !important}
 
 /* Tryb jasny w HUD: bez inwersji całej sceny tła */
-body.hud.hud-light{background:#f3efe6}
 
 @media (prefers-reduced-motion:reduce){.hud-scan::after,.hud header::after{display:none}#hud-boot{display:none}}
 

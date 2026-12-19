@@ -362,7 +362,6 @@
 
   function applyUI() {
     var l = siteLang(), t = UI[l];
-    root.classList.toggle('eva-light', /\blight\b/.test(app ? app.className : ''));
     root.querySelector('.eva-sub').textContent = t.sub;
     root.querySelector('.eva-note').textContent = t.note;
     input.placeholder = t.ph;
