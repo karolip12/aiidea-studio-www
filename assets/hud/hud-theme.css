@@ -507,3 +507,17 @@ html.dm-on body.hud #app{z-index:77}
   .pf-cats::-webkit-scrollbar{display:none}
   .pf-cat{flex:none}
 }
+/* iPhone/Safari: bez powiększania tekstu i bez wychodzenia treści poza ekran */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{overflow-x:clip}
+/* Logo: po animacji nie zostają żadne efekty (Safari potrafi zostawić rozmyty obraz małego podpisu) */
+.blogo .bl-in,.blogo .bl-a,.blogo .bl-b,.blogo .bl-a span,.blogo .bl-b span,.blogo .bl-s span,.blogo .bl-t{animation-fill-mode:backwards}
+@media (max-width:820px),(hover:none){
+  /* na telefonie logo bez animacji wlatywania – ostre od pierwszej chwili */
+  .blogo .bl-in,.blogo .bl-a,.blogo .bl-b,.blogo .bl-a span,.blogo .bl-b span,.blogo .bl-s span,.blogo .bl-t{animation:none !important}
+  .hud .bl-sub,.hud .bl-s{text-shadow:none}
+  .hud .bl-sub{font-size:.3em}
+  /* zdjęcie w hero: cały kadr w proporcjach zdjęcia, bez przycinania */
+  .hp{height:auto !important;aspect-ratio:864/1152 !important;max-height:none !important}
+  .hp-img{object-position:50% 50%}
+}
